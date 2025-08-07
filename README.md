@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🧪 Developer Notes: Reusable DataTable Component
 
-## Getting Started
+This is a guide to the reusable DataTable component used in the project.  
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## ✅ Required Props
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Prop     | Type                                 | Description                    |
+|----------|--------------------------------------|--------------------------------|
+| `columns` | `ColumnDef<TData, TValue>[]`         | Column definitions (required) |
+| `data`    | `TData[]`                            | Array of table data (required) |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🔄 Pagination
 
-## Learn More
+| Prop              | Type                            | Description                            |
+|-------------------|----------------------------------|----------------------------------------|
+| `paginationMode`  | `'client' \| 'server' \| 'none'` | Optional. Defaults to `'client'`       |
+| `pageSize`        | `number`                         | Optional. Defaults to `10`             |
+| `totalPages`      | `number`                         | **Server only.** Defaults to `1`       |
+| `currentPage`     | `number`                         | **Server only.** Defaults to `1`       |
+| `onPageChange`    | `(page: number) => void`         | **Server only.** Page change handler   |
+| `onPageSizeChange`| `(size: number) => void`         | **Server only.** Page size handler     |
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🔍 Search
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Prop                  | Type                           | Description                             |
+|-----------------------|--------------------------------|-----------------------------------------|
+| `searchableColumns`   | `string[]`                     | Optional. Default: `[]`                 |
+| `onSearch`            | `(query: string) => void`      | **Server only.** Triggers search        |
+| `searchPlaceholder`   | `string`                       | Optional. Default: `"Search..."`       |
+| `enableSearchButton`  | `boolean`                      | Optional. Default: `false`              |
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🚦 States
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Prop        | Type      | Description                  |
+|-------------|-----------|------------------------------|
+| `isLoading` | `boolean` | Optional. Default: `false`   |
+
+---
+
+## 🧪 Example Usage
+
+```tsx
+<DataTable
+  columns={columns}
+  data={data}
+  paginationMode="server"
+  pageSize={10}
+  currentPage={currentPage}
+  totalPages={totalPages}
+  onPageChange={handlePageChange}
+  onPageSizeChange={handlePageSizeChange}
+  searchableColumns={["name", "email"]}
+  onSearch={handleSearch}
+  isLoading={isFetching}
+/>
